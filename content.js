@@ -8,7 +8,7 @@ window.LK = {
   email: 'lkdesignersanddevelopers@gmail.com',
   instagram: 'https://www.instagram.com/lkdesignersanddevelopers/',
   logo: 'assets/images/lk-mark.webp',
-  whatsapp: '', // Confirm the number, then enter country code and digits.
+  whatsapp: '919037624400',
   offer: {
     enabled: false,
     en: 'Homes starting from ₹15 lakh',

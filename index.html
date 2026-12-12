@@ -10,6 +10,12 @@
     />
     <title>LK Designers & Developers | Home Design & Construction in Kerala</title>
     <link rel="icon" href="assets/images/lk-mark.webp" />
+    <script>
+      try {
+        const saved = localStorage.getItem('lk-theme');
+        document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch {}
+    </script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -27,6 +33,7 @@
         ><a href="#studio" data-i="About us|ഞങ്ങളെക്കുറിച്ച്">About us</a>
       </nav>
       <div class="nav-tools">
+        <button id="theme" class="theme-switch" type="button" aria-label="Dark mode"><span aria-hidden="true">☾</span></button>
         <button class="language" id="language" type="button" aria-label="Switch to Malayalam">മലയാളം</button
         ><a class="header-cta" href="#contact" data-i="Enquire|അന്വേഷിക്കുക">Enquire</a
         ><button
@@ -129,21 +136,20 @@
         </div>
       </section>
       <section id="projects" class="projects section-pad" aria-labelledby="projects-title">
-        <div class="section-head">
+        <div class="work-journal">
           <div>
-            <p class="eyebrow">
-              <i></i><span data-i="Projects & site work|പ്രോജക്ടുകളും സൈറ്റ് ജോലികളും"></span>
-            </p>
-            <h2 id="projects-title" data-i="Inside the Veranda House.|വരാന്തവീടിന്റെ അകത്തേക്ക്."></h2>
+            <p class="eyebrow"><i></i><span data-i="Projects &amp; site work|പ്രോജക്ടുകളും സൈറ്റ് ജോലികളും"></span></p>
+            <h2 id="projects-title" data-i="From our sites.|ഞങ്ങളുടെ സൈറ്റുകളിൽ നിന്ന്."></h2>
+            <p class="lead" data-i="Explore completed work and follow construction in progress through our Instagram posts and reels.|പൂർത്തിയായ ജോലികളും നിർമാണം പുരോഗമിക്കുന്ന സൈറ്റുകളിലെ വിശേഷങ്ങളും ഞങ്ങളുടെ ഇൻസ്റ്റഗ്രാം പോസ്റ്റുകളിലും റീലുകളിലും കാണാം."></p>
+            <a class="instagram text-link" target="_blank" rel="noopener" data-i="Visit our Instagram profile|ഇൻസ്റ്റഗ്രാം പ്രൊഫൈൽ കാണൂ"></a>
           </div>
-          <a
-            class="text-link instagram"
-            target="_blank"
-            rel="noopener"
-            data-i="See site updates on Instagram|സൈറ്റ് വിശേഷങ്ങൾ ഇൻസ്റ്റഗ്രാമിൽ കാണൂ"
-          ></a>
+          <a class="reels-card" target="_blank" rel="noopener" href="https://www.instagram.com/lkdesignersanddevelopers/reels/">
+            <span class="reels-account">@lkdesignersanddevelopers</span>
+            <span class="play-disc" aria-hidden="true">▶</span>
+            <strong data-i="Watch site reels|സൈറ്റിലെ റീലുകൾ കാണൂ"></strong>
+            <small data-i="Open on Instagram|ഇൻസ്റ്റഗ്രാമിൽ തുറക്കൂ"></small>
+          </a>
         </div>
-        <div class="project-grid" id="project-grid"></div>
       </section>
       <section class="services section-pad" id="services" aria-labelledby="services-title">
         <div class="service-intro">
@@ -172,12 +178,13 @@
           <h2 id="contact-title" data-i="Tell us about your home.|നിങ്ങളുടെ വീടിനെക്കുറിച്ച് പറയൂ."></h2>
           <p
             class="lead"
-            data-i="Have a plot or an idea in mind? Call us, or prepare a short enquiry to share by email.|ഒരു സ്ഥലമോ ആശയമോ മനസ്സിലുണ്ടോ? ഞങ്ങളെ വിളിക്കാം, അല്ലെങ്കിൽ ഇമെയിലിനായി വിവരങ്ങൾ തയ്യാറാക്കാം."
+            data-i="Tell us where you plan to build and what you have in mind. Your details will open in a WhatsApp chat with our team.|വീടുപണിയാൻ ഉദ്ദേശിക്കുന്ന സ്ഥലവും നിങ്ങളുടെ ആശയവും പങ്കുവയ്ക്കൂ. ഈ വിവരങ്ങളുമായി ഞങ്ങളുടെ വാട്ട്‌സ്ആപ്പ് ചാറ്റ് തുറക്കും."
           ></p>
           <div class="contact-links" id="contact-links"></div>
           <p id="offer" hidden></p>
         </div>
         <form id="enquiry">
+          <h3 data-i="Start a WhatsApp enquiry|വാട്ട്‌സ്ആപ്പിൽ അന്വേഷിക്കാം"></h3>
           <label for="interest" data-i="Service of interest|ആവശ്യമുള്ള സേവനം"></label
           ><select id="interest" required></select
           ><label for="location" data-i="Project location|നിർമാണ സ്ഥലം"></label
@@ -199,7 +206,7 @@
             <button
               class="btn dark"
               type="submit"
-              data-i="Open email draft|ഇമെയിൽ ഡ്രാഫ്റ്റ് തുറക്കൂ"
+              data-i="Continue to WhatsApp|വാട്ട്‌സ്ആപ്പ് തുറക്കൂ"
             ></button
             ><button class="text-link" type="button" id="copy" data-i="Copy enquiry|സന്ദേശം പകർത്തൂ"></button>
           </div>
@@ -218,18 +225,6 @@
       <a href="#top" class="footer-brand">LK Designers &amp; Developers</a
       ><span data-i="Kerala, India|കേരളം, ഇന്ത്യ"></span><a href="#top" data-i="Back to top|മുകളിലേക്ക്"></a>
     </footer>
-    <dialog id="gallery">
-      <div class="dialog-bar">
-        <span class="concept" data-i="Design concept|ഡിസൈൻ മാതൃക"></span
-        ><button id="close-gallery" type="button" data-i="Close|അടയ്ക്കൂ"></button>
-      </div>
-      <img id="gallery-image" alt="" />
-      <div class="dialog-copy">
-        <h2 id="gallery-name"></h2>
-        <p id="gallery-text"></p>
-        <div id="gallery-controls" role="group" data-aria="Choose view|കാഴ്ച തിരഞ്ഞെടുക്കൂ"></div>
-      </div>
-    </dialog>
     <script src="content.js"></script>
     <script src="app.js"></script>
   </body>

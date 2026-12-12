@@ -1247,3 +1247,23 @@ html[lang='ml'] .service-entry > summary {
   .mast .menu-toggle { width: 28px; }
   .mast .language { font-size: 12px; }
 }
+
+/* Project journal, enquiry form and colour preferences */
+.theme-switch{border:1px solid var(--line);border-radius:50%;width:38px;height:38px;flex:none;display:grid;place-items:center;font:24px/1 Georgia,serif;padding:0}
+.work-journal{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,6vw,100px)}
+.work-journal .lead{margin:22px 0}
+.reels-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:300px;padding:clamp(24px,4vw,60px);color:#fff7e8;border-radius:8px;background-color:#263b33;background-image:repeating-linear-gradient(118deg,transparent 0 27px,#b1bfa11a 28px 29px),linear-gradient(135deg,#172a25,#415648 75%,#82694d)}
+.reels-account{font-size:14px;letter-spacing:.03em}.play-disc{display:grid;place-items:center;width:52px;height:52px;margin:22px 0;border:1px solid #f0c489;border-radius:50%;color:#ffe7bd}.reels-card strong,#enquiry h3{font:normal clamp(30px,3.6vw,55px)/1.35 var(--serif)}.reels-card small{font-size:14px}.reels-card:hover .play-disc{background:#f0c489;color:#263b33}
+.contact{background:var(--contact-bg,#e9ede4)}#enquiry{padding:clamp(22px,3.5vw,52px);border:1px solid var(--line);border-top:3px solid #ba831f;border-radius:8px;background:var(--paper);box-shadow:0 14px 42px #141c160d}#enquiry h3{font-size:clamp(25px,3vw,40px);margin-bottom:14px}#enquiry .btn{background:#156146;color:white}#enquiry .btn:hover{background:#104a36}
+html[data-theme=dark]{color-scheme:dark;--paper:#191d1a;--ink:#f6f3e8;--muted:#c4c9bb;--line:#485046;--contact-bg:#202a23}
+[data-theme=dark] .brand img{mix-blend-mode:normal;border-radius:2px}
+[data-theme=dark] :is(.services,.sequence){background:#222923}
+[data-theme=dark] :is(.eyebrow,.service-body,.contact #status){color:#d6d9cd}
+[data-theme=dark] :is(input,select,textarea){background-color:#262d27;color:#f5f3eb}
+[data-theme=dark] .header-cta{color:#172017;background:#e6e7d9}
+[data-theme=dark] .drawing-options button[aria-pressed=true],[data-theme=dark] .stage-tabs button[aria-pressed=true]{background:#e0e3ce;color:#232b21}
+[data-theme=dark] :is(.wide-nav a,.language,.contact-links a):hover{color:#ffb953}
+[data-theme=dark] .draft-board{color:#384032}
+html[lang=ml] #enquiry h3,html[lang=ml] .reels-card strong{font-family:Malayalam,sans-serif;font-size:clamp(21px,2.8vw,32px);line-height:1.65}
+@media(max-width:780px){.work-journal{grid-template-columns:1fr}.reels-card{min-height:220px}}
+@media(max-width:450px){.mast .header-cta{display:none}.theme-switch{width:34px;height:34px}.contact #enquiry{padding:18px}.contact .form-actions{gap:12px}}

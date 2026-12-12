@@ -10,7 +10,6 @@
     lang = localStorage.getItem('lk-language') === 'ml' ? 1 : 0;
   } catch {}
   let heroView = 0,
-    galleryView = 0,
     drawingChoice = 0,
     stage = 0,
     progress = 0,
@@ -74,51 +73,6 @@
     $('#hero-caption').textContent = pick(item.name);
     pressed($('#hero-tabs'), i);
   }
-  function gallery(i) {
-    galleryView = i;
-    const item = site.media[i],
-      img = $('#gallery-image');
-    img.src = asset(item.image);
-    img.alt = pick(item.alt);
-    $('#gallery-name').textContent = pick(item.name);
-    $('#gallery-text').textContent = pick(item.text);
-    pressed($('#gallery-controls'), i);
-  }
-  function projects() {
-    const grid = $('#project-grid');
-    grid.replaceChildren();
-    for (const i of [1, 2]) {
-      const item = site.media[i],
-        fig = node('figure'),
-        b = button('', () => {
-          gallery(i);
-          $('#gallery').showModal();
-        });
-      b.className = 'project-open';
-      b.setAttribute('aria-label', content('Explore ', 'കാണൂ: ') + pick(item.name));
-      const photo = node('div', undefined, 'project-photo'),
-        img = node('img');
-      img.loading = 'lazy';
-      img.src = asset(item.image);
-      img.alt = pick(item.alt);
-      photo.append(img);
-      const title = node('figcaption');
-      title.append(
-        node('h3', pick(item.name)),
-        node('span', content('Design concept', 'ഡിസൈൻ മാതൃക'), 'concept'),
-      );
-      b.append(photo);
-      fig.append(b, title);
-      grid.append(fig);
-    }
-    controls(
-      $('#gallery-controls'),
-      site.media.map((m) => pick(m.short)),
-      galleryView,
-      gallery,
-    );
-    if ($('#gallery').open) gallery(galleryView);
-  }
   function services() {
     const list = $('#service-list'),
       open = list.childElementCount
@@ -173,17 +127,7 @@
   }
   function contacts() {
     const box = $('#contact-links');
-    box.replaceChildren(
-      ...site.phones.map((p) => anchor(p[0], 'tel:' + p[1])),
-      anchor(site.email, 'mailto:' + site.email),
-    );
-    if (/^\d{8,15}$/.test(site.whatsapp.replace(/\D/g, ''))) {
-      const w = anchor(
-        content('Message on WhatsApp', 'വാട്ട്‌സ്ആപ്പിൽ സന്ദേശം അയയ്ക്കൂ'),
-        'https://wa.me/' + site.whatsapp.replace(/\D/g, ''),
-      );
-      box.append(w);
-    }
+    box.replaceChildren(...site.phones.map((p) => anchor(p[0], 'tel:' + p[1])));
     const o = site.offer,
       locale = lang ? 'ml' : 'en';
     $('#offer').hidden = !(o.enabled && o.scope[locale]);
@@ -300,6 +244,30 @@
       open ? content('Close menu', 'മെനു അടയ്ക്കൂ') : content('Open menu', 'മെനു തുറക്കൂ'),
     );
   }
+  const deviceTheme = matchMedia('(prefers-color-scheme: dark)');
+  function themeLabel() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const control = $('#theme');
+    control.firstElementChild.textContent = dark ? '☀' : '☾';
+    control.setAttribute('aria-pressed', String(dark));
+    control.title = content('Dark mode', 'ഡാർക്ക് മോഡ്');
+    control.setAttribute('aria-label', control.title);
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#191d1a' : '#f6f4ee';
+  }
+  function setTheme(value) {
+    document.documentElement.dataset.theme = value;
+    themeLabel();
+  }
+  if (!document.documentElement.dataset.theme) setTheme(deviceTheme.matches ? 'dark' : 'light');
+  $('#theme').onclick = () => {
+    const value = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(value);
+    try { localStorage.setItem('lk-theme', value); } catch {}
+  };
+  deviceTheme.addEventListener('change', () => {
+    try { if (localStorage.getItem('lk-theme')) return; } catch {}
+    setTheme(deviceTheme.matches ? 'dark' : 'light');
+  });
   function renderLanguage() {
     document.documentElement.lang = lang ? 'ml' : 'en';
     document.title = content(
@@ -338,7 +306,7 @@
     hero(heroView);
     controls($('#stage-tabs'), stages.map(pick), stage, chooseStage);
     stageUI(stage);
-    projects();
+    themeLabel();
     services();
     contacts();
     const process = $('#process-list');
@@ -380,14 +348,6 @@
       $('.menu-toggle').focus();
     }
   });
-  $('#close-gallery').onclick = () => $('#gallery').close();
-  $('#gallery').addEventListener('click', (e) => {
-    if (e.target === $('#gallery')) {
-      const r = e.target.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-        e.target.close();
-    }
-  });
   const form = $('#enquiry'),
     status = $('#status');
   function enquiry() {
@@ -423,22 +383,12 @@
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!valid()) return;
-    const body = enquiry(),
-      subject = content('Home project enquiry', 'വീട് നിർമാണ അന്വേഷണം') + ' · ' + $('#location').value.trim();
-    const link = anchor(
-      '',
-      'mailto:' +
-        site.email +
-        '?subject=' +
-        encodeURIComponent(subject) +
-        '&body=' +
-        encodeURIComponent(body),
-    );
+    const url = 'https://wa.me/' + site.whatsapp + '?text=' + encodeURIComponent(enquiry());
+    const link = anchor('', url);
+    link.target = '_blank';
+    link.rel = 'noopener';
     link.click();
-    status.textContent = content(
-      'Email draft requested. If your mail app did not open, copy your enquiry below.',
-      'ഇമെയിൽ ഡ്രാഫ്റ്റ് തുറക്കാൻ ആവശ്യപ്പെട്ടു. മെയിൽ ആപ്പ് തുറന്നില്ലെങ്കിൽ സന്ദേശം പകർത്താം.',
-    );
+    status.textContent = content('Review your message in WhatsApp and tap Send.', 'വാട്ട്‌സ്ആപ്പിൽ സന്ദേശം പരിശോധിച്ച് അയയ്ക്കൂ.');
   });
   $('#copy').onclick = async () => {
     if (!valid()) return;
@@ -463,8 +413,8 @@
     }
     status.textContent = ok
       ? content(
-          'Enquiry copied. You can paste it into your email.',
-          'സന്ദേശം പകർത്തി. ഇമെയിലിൽ പേസ്റ്റ് ചെയ്യാം.',
+          'Enquiry copied. You can paste it into WhatsApp.',
+          'സന്ദേശം പകർത്തി. വാട്ട്‌സ്ആപ്പിൽ പേസ്റ്റ് ചെയ്യാം.',
         )
       : content('Select and copy the enquiry text below.', 'താഴെയുള്ള സന്ദേശം തിരഞ്ഞെടുത്ത് പകർത്തൂ.');
   };
